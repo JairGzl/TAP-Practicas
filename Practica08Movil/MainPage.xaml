@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Practica08Movil"
+             x:Class="Practica08Movil.MainPage">
+  <Grid RowDefinitions="*,*" Padding="16,8" RowSpacing="8">
+    <ScrollView x:Name="FormScroll">
+      <VerticalStackLayout Spacing="4">
+        <Label Text="SIGA Móvil · P08" FontSize="20" FontAttributes="Bold" />
+        <Entry x:Name="NumberEntry" Placeholder="Número de vuelo" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Entry x:Name="OriginEntry" Placeholder="Origen" />
+          <Entry Grid.Column="1" x:Name="DestinationEntry" Placeholder="Destino" />
+        </Grid>
+        <Picker x:Name="StatusPicker" Title="Selecciona un estado">
+          <Picker.Items>
+            <x:String>Programado</x:String>
+            <x:String>En vuelo</x:String>
+            <x:String>Aterrizado</x:String>
+            <x:String>Cancelado</x:String>
+          </Picker.Items>
+        </Picker>
+        <FlexLayout Wrap="Wrap" AlignItems="Center" JustifyContent="SpaceEvenly">
+          <Button x:Name="RegisterButton" Text="Registrar" Clicked="OnSave" />
+          <Button x:Name="UpdateButton" Text="Actualizar" Clicked="OnSave" IsEnabled="False" />
+          <Button Text="Eliminar" Clicked="OnDelete" />
+          <Button Text="Limpiar" Clicked="OnClear" />
+        </FlexLayout>
+        <Label x:Name="MessageLabel" />
+      </VerticalStackLayout>
+    </ScrollView>
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="4">
+      <Label x:Name="CountLabel" Text="Vuelos: 0" FontAttributes="Bold" />
+      <CollectionView Grid.Row="1" x:Name="FlightList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="local:Vuelo">
+            <VerticalStackLayout Padding="8,6" Spacing="2">
+              <Label Text="{Binding Numero, StringFormat='Vuelo: {0}'}" FontAttributes="Bold" />
+              <HorizontalStackLayout Spacing="8">
+                <Label Text="{Binding Origen}" />
+                <Label Text="→" />
+                <Label Text="{Binding Destino}" />
+                <Label Text="{Binding Estado}" />
+              </HorizontalStackLayout>
+            </VerticalStackLayout>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+    </Grid>
+  </Grid>
+</ContentPage>
