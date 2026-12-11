@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torre de control · SIGA</title>
+  <link rel="icon" href="radar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="torre.css">
+  <script src="torre.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div><p class="etiqueta">SIGA / SISTEMA INTEGRAL DE GESTIÓN AERONÁUTICA</p><h1>Torre de control</h1></div>
+    <div><p id="conexion" role="status">Conectando…</p><p class="nota">Última actualización: <time id="ultima">—</time></p></div>
+  </header>
+  <main>
+    <section aria-labelledby="radar-titulo">
+      <h2 id="radar-titulo">Radar de posiciones</h2>
+      <div class="visor"><canvas id="radar" aria-label="Radar esquemático; consulta la tabla para leer las posiciones">Consulta la tabla de posiciones.</canvas></div>
+      <p class="leyenda"><span class="reciente">● Hasta 30 s</span><span class="antigua">● Más de 30 s</span><span class="sin-posicion">● Sin posición</span></p>
+      <p class="nota">Escala automática · Norte arriba · Vista de laboratorio, no apta para navegación.</p>
+    </section>
+    <section aria-labelledby="vuelos-titulo">
+      <h2 id="vuelos-titulo">Vuelos monitoreados <span id="cantidad">0</span></h2>
+      <p id="vacio">Esperando posiciones…</p>
+      <div class="tabla" id="tabla" tabindex="0" aria-label="Tabla de posiciones" hidden>
+        <table>
+          <thead><tr><th scope="col">Vuelo</th><th scope="col">Latitud</th><th scope="col">Longitud</th><th scope="col">Posición UTC</th><th scope="col">Fuente</th><th scope="col">Estado</th></tr></thead>
+          <tbody id="posiciones"></tbody>
+        </table>
+      </div>
+      <section class="detalle" aria-labelledby="historial-titulo">
+        <h2 id="historial-titulo">Detalle e historial</h2>
+        <label for="vuelo">Vuelo registrado</label>
+        <select id="vuelo" disabled><option value="">Selecciona un vuelo</option></select>
+        <p class="nota" id="detalle">Selecciona un vuelo para consultar su historial.</p>
+        <ol id="historial" aria-label="Últimas diez posiciones"></ol>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

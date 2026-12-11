@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<local:ForegroundPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:local="clr-namespace:SIGA.Movil"
+                      x:Class="SIGA.Movil.InicioPage" Title="SIGA Móvil" BackgroundColor="#F3F6FB">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,16,16,24" Spacing="10">
+            <Label Text="Panel de operaciones" TextColor="#17365D" FontSize="25" FontAttributes="Bold"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Sistema integral de gestión aeronáutica · laboratorio" />
+            <Border BackgroundColor="White" Stroke="#D6E1EF" StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Servidor" TextColor="#17365D" FontSize="17" FontAttributes="Bold" />
+                    <Label x:Name="server" />
+                    <Button Text="Comprobar conexión" Clicked="OnCheckServer" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="White" Stroke="#D6E1EF" StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Actividad" TextColor="#17365D" FontSize="17" FontAttributes="Bold" />
+                    <Label x:Name="count" />
+                    <Label x:Name="flight" />
+                    <Label x:Name="gps" />
+                    <Label x:Name="last" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Vuelos locales" Clicked="OnLocal" />
+            <Button Text="Vuelos del servidor" Clicked="OnRemote" />
+            <Button Text="GPS y demostración" Clicked="OnTracking" />
+            <Button Text="Configuración del servidor" Clicked="OnSettings" />
+        </VerticalStackLayout>
+    </ScrollView>
+</local:ForegroundPage>

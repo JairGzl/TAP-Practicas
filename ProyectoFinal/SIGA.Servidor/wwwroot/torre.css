@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  background: #0b1729;
+  color: #edf5ff;
+  --borde: #2d496c;
+  --suave: #b4c8e0;
+  --verde: #80e8ac;
+  --naranja: #ffb65b;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 90rem; padding: clamp(1rem, 4vw, 3rem); }
+.cabecera { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--borde); padding-bottom: 1rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+h2 { font-size: 1.15rem; margin-bottom: .85rem; }
+.etiqueta, #conexion, #cantidad, td { font-family: Consolas, monospace; }
+.etiqueta { color: var(--suave); letter-spacing: .12em; font-size: .8rem; }
+#conexion[data-estado="ok"], .reciente { color: var(--verde); }
+.antigua { color: var(--naranja); }
+#conexion[data-estado="error"] { color: #ff939a; }
+.sin-posicion { color: #aeb7c2; }
+#cantidad { margin-left: .4em; padding: .15em .45em; border: 1px solid var(--borde); color: var(--verde); }
+main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; padding-top: 1.5rem; }
+.visor, .tabla, .detalle { border: 1px solid var(--borde); border-radius: .75rem; }
+.visor { overflow: hidden; }
+canvas { display: block; width: 100%; aspect-ratio: 1; background: #081222; }
+.leyenda { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; }
+.nota, #vacio { color: var(--suave); margin-top: .45rem; font-size: .9rem; }
+.tabla { overflow: auto; max-height: 34rem; }
+.tabla:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: .85rem; }
+th, td { padding: .65rem .55rem; text-align: left; border-bottom: 1px solid var(--borde); }
+thead th { background: #193352; position: sticky; top: 0; }
+.detalle { margin-top: 1rem; padding: 1rem; background: #112640; }
+.detalle select { display: block; width: 100%; padding: .6rem; margin: .3rem 0 .75rem; font: inherit; background: #193352; color: inherit; border: 1px solid #6499d6; border-radius: .4rem; }
+#historial { margin-block: .5rem 0; padding-left: 1.7rem; line-height: 1.65; font-size: .88rem; }
+@media (max-width: 62rem) { main { grid-template-columns: minmax(0, 1fr); } .visor { max-width: 32rem; } }
