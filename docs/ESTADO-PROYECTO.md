@@ -21,5 +21,7 @@ Al fijar el workload en `global.json`, el SDK local no podía compilar ni el arn
 ## Verificado y pendiente
 
 - Lógica C# compilada y ejecutada: P03 5/5 y P04 14/14.
-- El flujo de APK está preparado, no se ha ejecutado. No hay APK, registros de compilación remota, capturas ni resultados en MEmu o teléfono.
-- No se creó un remoto. La cuota de GitHub Actions se revisará antes del primer lanzamiento autorizado. La publicación en Releases no está automatizada.
+- Código fuente publicado en el [repositorio privado](https://github.com/JairGzl/TAP-Practicas). GitHub Actions habilitado y workflow activo.
+- Compilación bloqueada antes del lanzamiento: GitHub CLI no tiene permiso para consultar el consumo de la cuenta. Falta verificar el saldo de cómputo, el almacenamiento de artefactos y la protección contra cargos en el panel de facturación. No se lanzó el workflow ni se generaron APK.
+- Instancia 0 de MEmu iniciada; ADB confirmó el dispositivo `127.0.0.1:21503`, API 28 y ABI `x86_64`. Sin APK no se hicieron pruebas de interfaz ni capturas; tampoco hubo pruebas físicas.
+- P05 y P06, y el ZIP conjunto con P03–P06, quedan pendientes de la validación de P03 y P04 en MEmu.
