@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica04Movil.MainPage">
+  <ScrollView>
+    <VerticalStackLayout Padding="24,36" Spacing="10">
+      <Label Text="SIGA Móvil · P04" FontSize="16" />
+      <Label Text="Registro de vuelos" FontSize="28" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level1" />
+      <Label Text="Número de vuelo" />
+      <Entry x:Name="FlightNumberEntry" Placeholder="Ej. MX101" />
+      <Label Text="Origen" />
+      <Entry x:Name="OriginEntry" Placeholder="Ej. Saltillo" />
+      <Label Text="Destino" />
+      <Entry x:Name="DestinationEntry" Placeholder="Ej. Monterrey" />
+      <Label Text="Estado" />
+      <Picker x:Name="StatusPicker" Title="Selecciona un estado">
+        <Picker.Items>
+          <x:String>Programado</x:String>
+          <x:String>En vuelo</x:String>
+          <x:String>Aterrizado</x:String>
+          <x:String>Cancelado</x:String>
+        </Picker.Items>
+      </Picker>
+      <Label Text="Número de pasajeros" />
+      <Entry x:Name="PassengersEntry" Placeholder="De 1 a 300" Keyboard="Numeric" />
+      <Button Text="Registrar vuelo" Clicked="OnActionClicked" />
+      <Button Text="Limpiar" Clicked="OnClearClicked" />
+      <Label x:Name="ResultLabel" LineBreakMode="WordWrap" />
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

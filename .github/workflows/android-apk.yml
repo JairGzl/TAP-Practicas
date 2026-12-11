@@ -1,0 +1,70 @@
+name: APK Android de laboratorio
+
+on:
+  workflow_dispatch:
+    inputs:
+      practice:
+        description: Práctica o grupo
+        type: choice
+        default: P03
+        options: [P03, P04, P03-P04]
+      architecture:
+        description: ABI para MEmu (x64), teléfono (arm64) o ambas
+        type: choice
+        default: android-x64
+        options: [android-x64, android-arm64, ambas]
+      quota_confirmed:
+        description: Confirmo que revisé los minutos, almacenamiento y presupuesto
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    if: inputs.quota_confirmed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+      - name: Instalar herramientas en el runner
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/logs
+          {
+            dotnet --version
+            java -version
+            dotnet workload install maui-android --version 9.0.311
+            dotnet workload --version
+            dotnet workload list
+            sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          } 2>&1 | tee artifacts/logs/entorno.txt
+      - name: Compilar y verificar APK
+        env:
+          PRACTICE: ${{ inputs.practice }}
+          ARCHITECTURE: ${{ inputs.architecture }}
+        run: bash scripts/build-test-apks.sh "$PRACTICE" "$ARCHITECTURE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: APK-${{ inputs.practice }}-${{ inputs.architecture }}
+          path: artifacts/apk/*-lab.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: logs-android-${{ github.run_attempt }}
+          path: artifacts/logs/*.txt
+          if-no-files-found: warn
+          retention-days: 7

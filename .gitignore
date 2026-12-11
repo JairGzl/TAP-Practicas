@@ -1,0 +1,17 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.dotnet-local/
+.tovexia-captures/
+__pycache__/
+artifacts/
+*.apk
+*.aab
+*.user
+*.binlog
+*.log
+*.keystore
+*.jks
+.env
+.env.*

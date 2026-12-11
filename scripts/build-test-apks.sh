@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-}" in
+  P03) practices=(03) ;;
+  P04) practices=(04) ;;
+  P03-P04) practices=(03 04) ;;
+  *) printf '%s\n' 'Práctica inválida.' >&2; exit 2 ;;
+esac
+case "${2:-}" in
+  android-x64|android-arm64) rids=("$2") ;;
+  ambas) rids=(android-x64 android-arm64) ;;
+  *) printf '%s\n' 'Arquitectura inválida.' >&2; exit 2 ;;
+esac
+
+sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK no disponible}}
+build_tools="$sdk/build-tools/35.0.0"
+mkdir -p artifacts/logs artifacts/apk
+shopt -s nullglob
+
+for number in "${practices[@]}"; do
+  project="Practica${number}Movil"
+  for rid in "${rids[@]}"; do
+    name="${project}-${rid}"
+    output="artifacts/publish/$name"
+    case "$rid" in
+      android-x64) abi=x86_64 ;;
+      android-arm64) abi=arm64-v8a ;;
+    esac
+    dotnet publish "$project/$project.csproj" -c Debug -f net9.0-android35.0 -r "$rid" \
+      -p:AndroidPackageFormats=apk -p:EmbedAssembliesIntoApk=true -o "$output" \
+      2>&1 | tee "artifacts/logs/$name-compilacion.txt"
+
+    candidates=("$output"/*-Signed.apk)
+    if (( ${#candidates[@]} != 1 )); then
+      printf 'Se esperaba exactamente un APK firmado para %s.\n' "$name" >&2
+      exit 1
+    fi
+    apk=${candidates[0]}
+    {
+      "$build_tools/apksigner" verify --verbose --min-sdk-version 28 "$apk"
+      badging=$("$build_tools/aapt" dump badging "$apk")
+      printf '%s\n' "$badging"
+      grep -Fqx "sdkVersion:'28'" <<< "$badging"
+      grep -Ex "native-code: '$abi'[[:blank:]]*" <<< "$badging"
+      grep -Fq "package: name='mx.edu.tecnm.saltillo.siga.p${number}'" <<< "$badging"
+      grep -Fq 'launchable-activity:' <<< "$badging"
+    } 2>&1 | tee "artifacts/logs/$name-verificacion.txt"
+    cp "$apk" "artifacts/apk/$name-lab.apk"
+  done
+done
