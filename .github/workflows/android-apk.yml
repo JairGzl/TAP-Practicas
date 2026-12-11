@@ -38,8 +38,9 @@ jobs:
           distribution: microsoft
           java-version: '17'
       - name: Instalar herramientas en el runner
+        shell: bash
         run: |
-          set -o pipefail
+          set -euo pipefail
           mkdir -p artifacts/logs
           {
             dotnet --version
@@ -47,7 +48,10 @@ jobs:
             dotnet workload install maui-android --version 9.0.311
             dotnet workload --version
             dotnet workload list
-            sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+            sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK no disponible}}
+            if [[ ! -f "$sdk/platforms/android-35/android.jar" || ! -x "$sdk/build-tools/35.0.0/aapt" || ! -x "$sdk/build-tools/35.0.0/apksigner" ]]; then
+              "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" 'platforms;android-35' 'build-tools;35.0.0'
+            fi
           } 2>&1 | tee artifacts/logs/entorno.txt
       - name: Compilar y verificar APK
         env:
