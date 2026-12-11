@@ -2,6 +2,12 @@
 
 Fases 0 y 1: estructura local y código P03/P04. Las prácticas restantes, servidores y base de datos tienen espacios reservados; no hay código ni SQL para esas fases.
 
+## Alcance técnico de las entregas
+
+Priorizar programación, compilación, pruebas funcionales y corrección de errores. Publicar en GitHub solo con autorización explícita. Evitar auditorías redundantes. La documentación académica se prepara externamente: no producir manuales extensos, Word, PDF, reportes académicos ni respuestas a cuestionarios.
+
+Por práctica, entregar únicamente un informe técnico breve en `PracticaNNMovil/INFORME-TECNICO.md`: archivos creados, funcionalidades, dependencias, ejecución básica, pruebas realizadas y resultados. Guardar las capturas reales en `evidencias/PracticaNNMovil/`, identificadas por caso y entorno (MEmu o teléfono; simulada o física cuando aplique). Enlazar las evidencias desde el informe y marcar como pendiente lo que no se haya probado.
+
 | Elemento | Selección |
 | --- | --- |
 | SDK .NET | 9.0.311 exacto (`global.json`) |
