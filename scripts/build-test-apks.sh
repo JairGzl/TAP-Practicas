@@ -5,6 +5,9 @@ case "${1:-}" in
   P03) practices=(03) ;;
   P04) practices=(04) ;;
   P03-P04) practices=(03 04) ;;
+  P05) practices=(05) ;;
+  P06) practices=(06) ;;
+  P05-P06) practices=(05 06) ;;
   *) printf '%s\n' 'Práctica inválida.' >&2; exit 2 ;;
 esac
 case "${2:-}" in

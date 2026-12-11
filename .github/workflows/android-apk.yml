@@ -7,7 +7,7 @@ on:
         description: Práctica o grupo
         type: choice
         default: P03
-        options: [P03, P04, P03-P04]
+        options: [P03, P04, P03-P04, P05, P06, P05-P06]
       architecture:
         description: ABI para MEmu (x64), teléfono (arm64) o ambas
         type: choice
