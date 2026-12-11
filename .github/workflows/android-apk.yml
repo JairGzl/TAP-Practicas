@@ -7,12 +7,12 @@ on:
         description: Práctica o grupo
         type: choice
         default: P03
-        options: [P03, P04, P03-P04, P05, P06, P05-P06, P07, P08, P09, P07-P09, P10, P11, P10-P11, P07-P11]
+        options: [P03, P04, P03-P04, P05, P06, P05-P06, P07, P08, P09, P07-P09, P10, P11, P10-P11, P07-P11, P03-P11]
       architecture:
-        description: ABI para MEmu (x64), teléfono (arm64) o ambas
+        description: ABI Android ARM32, ARM64, x64 o ambas de 64 bits
         type: choice
         default: android-x64
-        options: [android-x64, android-arm64, ambas]
+        options: [android-arm, android-x64, android-arm64, ambas]
       quota_confirmed:
         description: Confirmo que revisé los minutos, almacenamiento y presupuesto
         type: boolean
@@ -62,7 +62,9 @@ jobs:
         if: inputs.architecture != 'ambas' || (inputs.practice != 'P07-P09' && inputs.practice != 'P10-P11' && inputs.practice != 'P07-P11')
         with:
           name: APK-${{ inputs.practice }}-${{ inputs.architecture }}
-          path: artifacts/apk/*-lab.apk
+          path: |
+            artifacts/apk/*-lab.apk
+            artifacts/apk/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

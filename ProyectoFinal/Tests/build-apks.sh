@@ -7,13 +7,19 @@ tools="$sdk/build-tools/35.0.0"
 project=ProyectoFinal/SIGA.Movil/SIGA.Movil.csproj
 mkdir -p artifacts/{apk,logs,publish}
 shopt -s nullglob
-for rid in android-arm64 android-x64; do
+case "${1:-ambas}" in
+  android-arm) rids=(android-arm) ;;
+  ambas) rids=(android-arm64 android-x64) ;;
+  *) exit 2 ;;
+esac
+for rid in "${rids[@]}"; do
   case "$rid" in
+    android-arm) abi=armeabi-v7a; name=arm32 ;;
     android-arm64) abi=arm64-v8a; name=arm64 ;;
     android-x64) abi=x86_64; name=x86_64 ;;
   esac
   output="artifacts/publish/$rid"
-  dotnet publish "$project" -c Debug -f net9.0-android35.0 -r "$rid" \
+  dotnet publish "$project" -c Debug -f net9.0-android35.0 -r "$rid" -p:RuntimeIdentifiers="$rid" \
     -p:AndroidPackageFormats=apk -p:EmbedAssembliesIntoApk=true -o "$output" \
     2>&1 | tee "artifacts/logs/$rid-build.txt"
   apks=("$output"/*-Signed.apk)
@@ -28,9 +34,14 @@ for rid in android-arm64 android-x64; do
     grep -Ex "native-code: '$abi'[[:blank:]]*" <<< "$badging"
     grep -Fq "package: name='mx.edu.siga.proyectofinal'" <<< "$badging"
     grep -Fq 'launchable-activity:' <<< "$badging"
-    "$tools/zipalign" -c -P 16 4 "$apk"
-    python3 scripts/check-apk-alignment.py "$apk"
+    if [[ "$rid" == android-arm ]]; then
+      "$tools/zipalign" -c 4 "$apk"
+      python3 scripts/check-apk-arm32.py --sqlite "$apk"
+    else
+      "$tools/zipalign" -c -P 16 4 "$apk"
+      python3 scripts/check-apk-alignment.py "$apk"
+    fi
   } 2>&1 | tee "artifacts/logs/$rid-verificacion.txt"
   cp "$apk" "artifacts/apk/SIGA-ProyectoFinal-$name.apk"
 done
-(cd artifacts/apk && sha256sum SIGA-ProyectoFinal-{arm64,x86_64}.apk > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+(cd artifacts/apk && sha256sum SIGA-ProyectoFinal-*.apk > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)

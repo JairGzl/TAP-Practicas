@@ -3,6 +3,11 @@ name: APK SIGA Proyecto Final
 on:
   workflow_dispatch:
     inputs:
+      architecture:
+        description: Arquitectura de compilacion
+        type: choice
+        default: ambas
+        options: [android-arm, ambas]
       quota_confirmed:
         description: Confirmo minutos y almacenamiento incluidos y gasto adicional bloqueado
         type: boolean
@@ -48,7 +53,9 @@ jobs:
             fi
           } 2>&1 | tee artifacts/logs/entorno.txt
       - name: Compilar y verificar exclusivamente SIGA
-        run: bash ProyectoFinal/Tests/build-apks.sh
+        env:
+          ARCHITECTURE: ${{ inputs.architecture }}
+        run: bash ProyectoFinal/Tests/build-apks.sh "$ARCHITECTURE"
       - uses: actions/upload-artifact@v4
         with:
           name: SIGA-ProyectoFinal-APK

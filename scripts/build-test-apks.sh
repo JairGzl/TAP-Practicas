@@ -16,10 +16,11 @@ case "${1:-}" in
   P11) practices=(11) ;;
   P10-P11) practices=(10 11) ;;
   P07-P11) practices=(07 08 09 10 11) ;;
+  P03-P11) practices=(03 04 05 06 07 08 09 10 11) ;;
   *) printf '%s\n' 'Práctica inválida.' >&2; exit 2 ;;
 esac
 case "${2:-}" in
-  android-x64|android-arm64) rids=("$2") ;;
+  android-arm|android-x64|android-arm64) rids=("$2") ;;
   ambas) rids=(android-x64 android-arm64) ;;
   *) printf '%s\n' 'Arquitectura inválida.' >&2; exit 2 ;;
 esac
@@ -35,10 +36,11 @@ for number in "${practices[@]}"; do
     name="${project}-${rid}"
     output="artifacts/publish/$name"
     case "$rid" in
+      android-arm) abi=armeabi-v7a ;;
       android-x64) abi=x86_64 ;;
       android-arm64) abi=arm64-v8a ;;
     esac
-    dotnet publish "$project/$project.csproj" -c Debug -f net9.0-android35.0 -r "$rid" \
+    dotnet publish "$project/$project.csproj" -c Debug -f net9.0-android35.0 -r "$rid" -p:RuntimeIdentifiers="$rid" \
       -p:AndroidPackageFormats=apk -p:EmbedAssembliesIntoApk=true -o "$output" \
       2>&1 | tee "artifacts/logs/$name-compilacion.txt"
 
@@ -57,9 +59,16 @@ for number in "${practices[@]}"; do
       grep -Fq "package: name='mx.edu.tecnm.saltillo.siga.p${number}'" <<< "$badging"
       grep -Fq 'launchable-activity:' <<< "$badging"
     } 2>&1 | tee "artifacts/logs/$name-verificacion.txt"
-    if [[ "$number" =~ ^(07|08|09|10|11)$ ]]; then
+    if [[ "$rid" == android-arm ]]; then
+      sqlite_args=()
+      if [[ "$number" =~ ^(07|08|09|10|11)$ ]]; then
+        sqlite_args=(--sqlite)
+      fi
+      python3 scripts/check-apk-arm32.py "${sqlite_args[@]}" "$apk" 2>&1 | tee -a "artifacts/logs/$name-verificacion.txt"
+    elif [[ "$number" =~ ^(07|08|09|10|11)$ ]]; then
       python3 scripts/check-apk-alignment.py "$apk" 2>&1 | tee -a "artifacts/logs/$name-verificacion.txt"
     fi
     cp "$apk" "artifacts/apk/$name-lab.apk"
   done
 done
+(cd artifacts/apk && sha256sum *-lab.apk > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
