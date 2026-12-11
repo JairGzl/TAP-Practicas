@@ -12,6 +12,10 @@ case "${1:-}" in
   P08) practices=(08) ;;
   P09) practices=(09) ;;
   P07-P09) practices=(07 08 09) ;;
+  P10) practices=(10) ;;
+  P11) practices=(11) ;;
+  P10-P11) practices=(10 11) ;;
+  P07-P11) practices=(07 08 09 10 11) ;;
   *) printf '%s\n' 'Práctica inválida.' >&2; exit 2 ;;
 esac
 case "${2:-}" in
@@ -53,6 +57,9 @@ for number in "${practices[@]}"; do
       grep -Fq "package: name='mx.edu.tecnm.saltillo.siga.p${number}'" <<< "$badging"
       grep -Fq 'launchable-activity:' <<< "$badging"
     } 2>&1 | tee "artifacts/logs/$name-verificacion.txt"
+    if [[ "$number" =~ ^(07|08|09|10|11)$ ]]; then
+      python3 scripts/check-apk-alignment.py "$apk" 2>&1 | tee -a "artifacts/logs/$name-verificacion.txt"
+    fi
     cp "$apk" "artifacts/apk/$name-lab.apk"
   done
 done

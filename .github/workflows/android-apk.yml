@@ -7,7 +7,7 @@ on:
         description: Práctica o grupo
         type: choice
         default: P03
-        options: [P03, P04, P03-P04, P05, P06, P05-P06, P07, P08, P09, P07-P09]
+        options: [P03, P04, P03-P04, P05, P06, P05-P06, P07, P08, P09, P07-P09, P10, P11, P10-P11, P07-P11]
       architecture:
         description: ABI para MEmu (x64), teléfono (arm64) o ambas
         type: choice
@@ -59,7 +59,7 @@ jobs:
           ARCHITECTURE: ${{ inputs.architecture }}
         run: bash scripts/build-test-apks.sh "$PRACTICE" "$ARCHITECTURE"
       - uses: actions/upload-artifact@v4
-        if: inputs.practice != 'P07-P09' || inputs.architecture != 'ambas'
+        if: inputs.architecture != 'ambas' || (inputs.practice != 'P07-P09' && inputs.practice != 'P10-P11' && inputs.practice != 'P07-P11')
         with:
           name: APK-${{ inputs.practice }}-${{ inputs.architecture }}
           path: artifacts/apk/*-lab.apk
@@ -67,7 +67,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P07-x64
           path: artifacts/apk/Practica07Movil-android-x64-lab.apk
@@ -75,7 +75,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P07-arm64
           path: artifacts/apk/Practica07Movil-android-arm64-lab.apk
@@ -83,7 +83,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P08-x64
           path: artifacts/apk/Practica08Movil-android-x64-lab.apk
@@ -91,7 +91,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P08-arm64
           path: artifacts/apk/Practica08Movil-android-arm64-lab.apk
@@ -99,7 +99,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P09-x64
           path: artifacts/apk/Practica09Movil-android-x64-lab.apk
@@ -107,10 +107,42 @@ jobs:
           retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@v4
-        if: inputs.practice == 'P07-P09' && inputs.architecture == 'ambas'
+        if: (inputs.practice == 'P07-P09' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
         with:
           name: APK-P09-arm64
           path: artifacts/apk/Practica09Movil-android-arm64-lab.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: (inputs.practice == 'P10-P11' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
+        with:
+          name: APK-P10-x64
+          path: artifacts/apk/Practica10Movil-android-x64-lab.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: (inputs.practice == 'P10-P11' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
+        with:
+          name: APK-P10-arm64
+          path: artifacts/apk/Practica10Movil-android-arm64-lab.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: (inputs.practice == 'P10-P11' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
+        with:
+          name: APK-P11-x64
+          path: artifacts/apk/Practica11Movil-android-x64-lab.apk
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: (inputs.practice == 'P10-P11' || inputs.practice == 'P07-P11') && inputs.architecture == 'ambas'
+        with:
+          name: APK-P11-arm64
+          path: artifacts/apk/Practica11Movil-android-arm64-lab.apk
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

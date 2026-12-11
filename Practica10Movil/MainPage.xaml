@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Practica10Movil"
+             x:Class="Practica10Movil.MainPage">
+  <Grid RowDefinitions="*,*" Padding="16,8" RowSpacing="8">
+    <ScrollView x:Name="FormScroll">
+      <VerticalStackLayout Spacing="4">
+        <Label Text="SIGA Móvil · P10" FontSize="20" FontAttributes="Bold" />
+        <Entry x:Name="ServerEntry" Placeholder="URL del servidor (http://127.0.0.1:5000)" Keyboard="Url" />
+        <Button Text="Consultar servidor" Clicked="OnConsultServer" />
+        <Label x:Name="ServerStatus" />
+        <Entry x:Name="NumberEntry" Placeholder="Número de vuelo" />
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Entry x:Name="OriginEntry" Placeholder="Origen" />
+          <Entry Grid.Column="1" x:Name="DestinationEntry" Placeholder="Destino" />
+        </Grid>
+        <Picker x:Name="StatusPicker" Title="Selecciona un estado">
+          <Picker.Items>
+            <x:String>Programado</x:String>
+            <x:String>En vuelo</x:String>
+            <x:String>Aterrizado</x:String>
+            <x:String>Cancelado</x:String>
+          </Picker.Items>
+        </Picker>
+        <FlexLayout Wrap="Wrap" AlignItems="Center" JustifyContent="SpaceEvenly">
+          <Button x:Name="RegisterButton" Text="Registrar" Clicked="OnSave" />
+          <Button x:Name="UpdateButton" Text="Actualizar" Clicked="OnSave" IsEnabled="False" />
+          <Button x:Name="DeleteButton" Text="Eliminar" Clicked="OnDelete" />
+          <Button Text="Limpiar" Clicked="OnClear" />
+        </FlexLayout>
+        <Label x:Name="MessageLabel" />
+      </VerticalStackLayout>
+    </ScrollView>
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" RowSpacing="4">
+      <VerticalStackLayout Spacing="0">
+        <SearchBar x:Name="FlightSearch" Placeholder="Número, origen o destino" SearchButtonPressed="OnSearch" />
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+          <Picker x:Name="StateFilter" Title="Filtrar por estado" SelectedIndexChanged="OnFilterChanged" />
+          <Button Grid.Column="1" Text="Buscar" Clicked="OnSearch" />
+          <Button Grid.Column="2" Text="Todos locales" Clicked="OnShowAll" />
+        </Grid>
+      </VerticalStackLayout>
+      <Label Grid.Row="1" x:Name="CountLabel" Text="Vuelos: 0" FontAttributes="Bold" />
+      <CollectionView Grid.Row="2" x:Name="FlightList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="local:Vuelo">
+            <VerticalStackLayout Padding="8,6" Spacing="2">
+              <Label Text="{Binding Numero, StringFormat='Vuelo: {0}'}" FontAttributes="Bold" />
+              <HorizontalStackLayout Spacing="8">
+                <Label Text="{Binding Origen}" />
+                <Label Text="→" />
+                <Label Text="{Binding Destino}" />
+                <Label Text="{Binding Estado}" />
+              </HorizontalStackLayout>
+            </VerticalStackLayout>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+    </Grid>
+  </Grid>
+</ContentPage>

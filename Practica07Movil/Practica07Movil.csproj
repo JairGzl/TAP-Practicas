@@ -18,6 +18,7 @@
     <MauiIcon Include="Resources/AppIcon/icon.svg" Color="#17365D" />
     <MauiSplashScreen Include="Resources/Splash/splash.svg" Color="#17365D" BaseSize="96,96" />
     <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
   </ItemGroup>
 </Project>

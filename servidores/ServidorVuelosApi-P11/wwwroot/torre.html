@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torre de control · SIGA</title>
+  <link rel="icon" href="radar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="torre.css">
+  <script src="torre.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div><p class="etiqueta">SIGA / PRÁCTICA 11</p><h1>Torre de control</h1></div>
+    <p id="conexion" role="status">Conectando…</p>
+  </header>
+  <main>
+    <section aria-labelledby="radar-titulo">
+      <h2 id="radar-titulo">Radar de posiciones</h2>
+      <div class="visor"><canvas id="radar" aria-label="Radar esquemático; consulta la tabla para leer las posiciones">Consulta la tabla de posiciones.</canvas></div>
+      <p class="leyenda"><span class="reciente">● Hasta 30 s</span><span class="antigua">● Más de 30 s</span></p>
+      <p class="nota">Escala automática · Norte arriba · Vista de laboratorio, no apta para navegación.</p>
+    </section>
+    <section aria-labelledby="vuelos-titulo">
+      <h2 id="vuelos-titulo">Última posición por vuelo <span id="cantidad">0</span></h2>
+      <p id="vacio">Esperando posiciones…</p>
+      <div class="tabla" id="tabla" tabindex="0" aria-label="Tabla de posiciones" hidden>
+        <table>
+          <thead><tr><th scope="col">Vuelo</th><th scope="col">Latitud</th><th scope="col">Longitud</th><th scope="col">Recepción UTC</th><th scope="col">Estado</th></tr></thead>
+          <tbody id="posiciones"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
