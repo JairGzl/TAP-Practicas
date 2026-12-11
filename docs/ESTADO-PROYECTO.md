@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fases 0 y 1: estructura local y código P03/P04. Las prácticas restantes, servidores y base de datos tienen espacios reservados; no hay código ni SQL para esas fases.
+Fases 0 a 2: estructura local y código P03–P06. P07–P11, servidores y base de datos siguen reservados.
 
 ## Alcance técnico de las entregas
 
@@ -22,6 +22,6 @@ Al fijar el workload en `global.json`, el SDK local no podía compilar ni el arn
 
 - Lógica C# compilada y ejecutada: P03 5/5 y P04 14/14.
 - Código fuente publicado en el [repositorio privado](https://github.com/JairGzl/TAP-Practicas). GitHub Actions habilitado y workflow activo.
-- Compilación bloqueada antes del lanzamiento: GitHub CLI no tiene permiso para consultar el consumo de la cuenta. Falta verificar el saldo de cómputo, el almacenamiento de artefactos y la protección contra cargos en el panel de facturación. No se lanzó el workflow ni se generaron APK.
-- Instancia 0 de MEmu iniciada; ADB confirmó el dispositivo `127.0.0.1:21503`, API 28 y ABI `x86_64`. Sin APK no se hicieron pruebas de interfaz ni capturas; tampoco hubo pruebas físicas.
-- P05 y P06, y el ZIP conjunto con P03–P06, quedan pendientes de la validación de P03 y P04 en MEmu.
+- CI autorizado tras comprobación manual de la cuota. El primer run (`48837352796`) falló con `sdkmanager: command not found`; se corrigió la detección del SDK del runner.
+- Compilaciones correctas: [P03/P04](https://github.com/JairGzl/TAP-Practicas/actions/runs/48837808290) y [P05/P06](https://github.com/JairGzl/TAP-Practicas/actions/runs/48843999296). Ocho APK locales en `artifacts/apk/`, con manifiesto `SHA256-P03-P06.txt`. Los artefactos de Actions se eliminaron tras conservarlos y verificarlos.
+- Se instalaron los cuatro APK x86_64 en MEmu Android 9 (API 28). Resultados y capturas por práctica. Los APK arm64 se verificaron estáticamente; no hubo pruebas en teléfono físico.
