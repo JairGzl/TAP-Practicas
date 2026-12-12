@@ -32,3 +32,30 @@ Sistema exclusivamente academico.
 Las coordenadas probadas son simuladas.
 HTTP local sin autenticacion ni cifrado.
 No exponer el servidor a Internet.
+
+## Validacion funcional en Android - 11/12/2026
+
+- Instalacion y ejecucion en MEmu x86_64: correcta.
+- Registro y consulta de vuelos SQLite: correctos.
+- CRUD local: funcional segun pruebas manuales reportadas.
+- Conexion Android con API REST: correcta.
+- Consulta de vuelos SQL Server: correcta.
+- Seleccion de vuelos remotos: correcta.
+- Transmision de coordenadas desde MEmu: correcta.
+- Almacenamiento de posiciones SQL Server: correcto.
+- Consulta de historial en torre de control: correcta.
+- APK ARM32, ARM64 y x86_64 publicados.
+- Integridad SHA-256 verificada.
+
+### Limitaciones conocidas
+
+- Reloj de MEmu desfasado respecto al servidor UTC.
+- Actualizacion temporal del radar pendiente de reconfirmacion.
+- GPS en dispositivo fisico pendiente.
+- Superposicion de algunas etiquetas del radar.
+- Sistema academico de laboratorio, no apto para aviacion real.
+- Comunicacion HTTP limitada a entornos de prueba.
+
+### Dictamen
+
+Funcional para demostracion academica, con las limitaciones indicadas.
